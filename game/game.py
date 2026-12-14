@@ -1,4 +1,5 @@
 """Game state machine and main loop."""
+import asyncio         
 import pygame
 import random
 import math
@@ -68,7 +69,7 @@ class Game:
         self.upgrade_rects = []
 
     # --- main loop ---
-    def run(self):
+    async def run(self):
         while self.running:
             dt = self.clock.tick(settings.FPS) / 1000.0
             dt = min(dt, 0.05)
@@ -76,6 +77,7 @@ class Game:
             self._update(dt)
             self._draw()
             pygame.display.flip()
+            await asyncio.sleep(0)   # <-- TAMBAH INI (masih di dalam while)
 
     # --- input ---
     def _handle_events(self):

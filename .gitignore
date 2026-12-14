@@ -7,6 +7,9 @@ env/
 __pycache__/
 *.pyc
 
+# Pygbag build output
+build/
+
 # OS & editor
 .DS_Store
 Thumbs.db
